@@ -22,6 +22,15 @@ public class QuizService {
     @Autowired
     private QuestionRepository questionRepository;
 
+    public ResponseEntity<List<Quiz>> getAllQuizQuestions(){
+        try {
+            return new ResponseEntity<>(quizRepository.findAll(), HttpStatus.OK);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new ResponseEntity<>(new ArrayList<>(),HttpStatus.BAD_REQUEST);
+    }
+
 
 
     public ResponseEntity<String> creatQuiz(String category, int numQ, String title) {

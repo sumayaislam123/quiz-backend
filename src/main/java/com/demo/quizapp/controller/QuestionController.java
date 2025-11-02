@@ -3,6 +3,7 @@ package com.demo.quizapp.controller;
 import com.demo.quizapp.entity.Question;
 import com.demo.quizapp.service.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,7 +31,7 @@ public class QuestionController {
       return questionService.getQuestionByCategory(category);
     }
     @PostMapping("/add")
-    public ResponseEntity<String> addQuestion(@RequestBody Question question) {
-        return questionService.addQuestion(question);
+    public ResponseEntity<String> addQuestion(@RequestBody List<Question> questions) {
+        return questionService.addQuestions(questions);
     }
 }

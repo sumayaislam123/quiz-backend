@@ -1,8 +1,6 @@
 package com.demo.quizapp.controller;
 
-import com.demo.quizapp.entity.QuestionWapper;
-import com.demo.quizapp.entity.Response;
-import com.demo.quizapp.entity.QuizResult;
+import com.demo.quizapp.entity.*;
 import com.demo.quizapp.service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +14,14 @@ public class QuizController {
 
     @Autowired
     private QuizService quizService;
+
+
+
+    @GetMapping("/allQuiz")
+    public ResponseEntity<List<Quiz>> getAllQuiz() {
+        return quizService.getAllQuizQuestions();
+    }
+
 
     // Create Quiz
     @PostMapping("/create")

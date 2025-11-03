@@ -34,9 +34,9 @@ public class QuestionService {
         return new ResponseEntity<>(new ArrayList<>(),HttpStatus.BAD_REQUEST);
     }
 
-    public ResponseEntity<String> addQuestions(List<Question> questions) {
-        questionRepository.saveAll(questions);
-        return new ResponseEntity<>("Questions added", HttpStatus.CREATED);
+    public ResponseEntity<String> addQuestion(Question question) {
+        questionRepository.save(question);
+        return new ResponseEntity<>("Question added", HttpStatus.CREATED);
     }
 
     public ResponseEntity<List<Question>> getAllQuestionShuffled() {

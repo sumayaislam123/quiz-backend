@@ -31,7 +31,7 @@ public class QuestionController {
       return questionService.getQuestionByCategory(category);
     }
     @PostMapping("/add")
-    public ResponseEntity<String> addQuestion(@RequestBody List<Question> questions) {
-        return questionService.addQuestions(questions);
+    public ResponseEntity<String> addQuestion(@RequestBody Question questions) {
+        return questionService.addQuestion(questions);
     }
 }
